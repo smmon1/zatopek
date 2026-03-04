@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Italian Brainrot Wiki — La Enciclopedia del Caos</title>
+    <meta name="description"
+        content="The ultimate wiki for Italian Brainrot characters — Bombardiro Crocodilo, Tralalero Tralala, and more absurd Italian chaos." />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Fira+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green: #009246;
+            --white: #f5f0e8;
+            --red: #ce2b37;
+            --gold: #d4a017;
+            --dark: #1a1209;
+            --paper: #f9f4ea;
+            --ink: #2c1d0e;
+            --muted: #7a6652;
+            --border: #c8b89a;
+            --card: #fff9f0;
+            --accent: #8b3a00;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        /* ===== TOP BANNER ===== */
+        .flag-bar {
+            height: 7px;
+            background: linear-gradient(to right, var(--green) 33.3%, var(--white) 33.3% 66.6%, var(--red) 66.6%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a0a00 0%, #2d1600 50%, #1a0a00 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 40px 24px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🇮🇹';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.035;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        header .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 20px rgba(212, 160, 23, 0.4);
+            line-height: 1.1;
+        }
+
+        header .site-sub {
+            margin-top: 8px;
+            color: #c8a87a;
+            font-size: 0.9rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        header .flag-badges {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 14px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .badge-green {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .badge-red {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .badge-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            background: var(--dark);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        nav ul::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 13px 22px;
+            color: #c8a87a;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+            background: rgba(212, 160, 23, 0.08);
+        }
+
+        /* ===== LAYOUT ===== */
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 36px;
+            align-items: start;
+        }
+
+        @media (max-width: 780px) {
+            .page-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: -1;
+            }
+        }
+
+        /* ===== INTRO ===== */
+        .intro-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--green);
+            border-radius: 4px;
+            padding: 22px 26px;
+            margin-bottom: 36px;
+        }
+
+        .intro-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .intro-box p {
+            line-height: 1.75;
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+
+        .intro-box p+p {
+            margin-top: 10px;
+        }
+
+        /* ===== CHARACTERS ===== */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 8px;
+            margin-bottom: 28px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .characters {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .char-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.25s, transform 0.2s;
+        }
+
+        .char-card:hover {
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .char-header {
+            display: flex;
+            gap: 0;
+        }
+
+        .char-accent-bar {
+            width: 6px;
+            flex-shrink: 0;
+        }
+
+        .char-header-inner {
+            flex: 1;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .char-emoji {
+            font-size: 2.4rem;
+            line-height: 1;
+        }
+
+        .char-title-wrap {}
+
+        .char-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.15;
+        }
+
+        .char-tagline {
+            font-size: 0.78rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        .char-tier {
+            margin-left: auto;
+            border-radius: 4px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .tier-s {
+            background: #ffd700;
+            color: #5a3d00;
+        }
+
+        .tier-a {
+            background: #ff7700;
+            color: #fff;
+        }
+
+        .tier-b {
+            background: #4a90d9;
+            color: #fff;
+        }
+
+        .char-body {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+        }
+
+        @media (max-width: 580px) {
+            .char-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .char-img-wrap {
+            background: #f0e8d8;
+            border-right: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .char-img-wrap img {
+            width: 100%;
+            max-width: 180px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+            object-fit: cover;
+            aspect-ratio: 1;
+        }
+
+        .char-info {
+            padding: 20px 24px;
+        }
+
+        .char-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
+            margin-bottom: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+        }
+
+        .stat-key {
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            font-size: 0.72rem;
+            min-width: 70px;
+        }
+
+        .stat-val {
+            color: var(--ink);
+        }
+
+        .char-desc {
+            font-size: 0.9rem;
+            line-height: 1.75;
+            color: #3d2c1a;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 2px;
+        }
+
+        .char-powers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .power-tag {
+            background: rgba(139, 58, 0, 0.08);
+            border: 1px solid rgba(139, 58, 0, 0.25);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .sfx {
+            font-family: 'Fira Mono', monospace;
+            font-size: 0.88rem;
+            background: var(--dark);
+            color: var(--gold);
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .widget {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .widget-head {
+            background: var(--dark);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 10px 16px;
+            letter-spacing: 0.05em;
+        }
+
+        .widget-body {
+            padding: 14px 16px;
+        }
+
+        .widget-body p {
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: var(--ink);
+        }
+
+        .widget-body p+p {
+            margin-top: 8px;
+        }
+
+        .index-list {
+            list-style: none;
+        }
+
+        .index-list li {
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .index-list li:last-child {
+            border-bottom: none;
+        }
+
+        .index-list a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .index-list a:hover {
+            text-decoration: underline;
+        }
+
+        .index-list .num {
+            color: var(--muted);
+            font-size: 0.75rem;
+            font-family: 'Fira Mono', monospace;
+            min-width: 22px;
+        }
+
+        .did-you-know {
+            background: rgba(0, 146, 70, 0.06);
+            border-left: 4px solid var(--green);
+            border-radius: 0 4px 4px 0;
+            padding: 10px 12px;
+            font-size: 0.83rem;
+            color: var(--ink);
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        .did-you-know strong {
+            color: var(--green);
+            font-style: normal;
+        }
+
+        .quote-box {
+            background: #f0e8d8;
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            font-style: italic;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 2rem;
+            color: var(--gold);
+            line-height: 0;
+            vertical-align: -0.45em;
+            margin-right: 4px;
+        }
+
+        .quote-box::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--gold);
+            line-height: 0;
+            vertical-align: -0.45em;
+            margin-left: 4px;
+        }
+
+        /* ===== GLOSSARY ===== */
+        .glossary {
+            margin-top: 48px;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .gloss-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .gloss-term {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .gloss-def {
+            font-size: 0.82rem;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            border-top: 3px solid var(--gold);
+            text-align: center;
+            padding: 28px;
+            color: #7a6040;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.65;
+            }
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            animation: shimmer 1.8s ease-in-out infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flag-bar"></div>
+
+    <header>
+        <div class="site-title">🍕 Italian Brainrot Wiki</div>
+        <div class="site-sub">La Enciclopedia Definitiva del Caos Italiano</div>
+        <div class="flag-badges">
+            <span class="badge badge-green">Est. 2024</span>
+            <span class="badge badge-gold">Molto Assurdo</span>
+            <span class="badge badge-red">Non Censored</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#intro">🏠 Home</a></li>
+            <li><a href="#characters">🦅 Characters</a></li>
+            <li><a href="#bombardiro">Bombardiro</a></li>
+            <li><a href="#tralalero">Tralalero</a></li>
+            <li><a href="#tung">Tung Tung</a></li>
+            <li><a href="#cappuccino">Cappuccino</a></li>
+            <li><a href="#glossary">📖 Glossary</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main>
+            <!-- INTRO -->
+            <div id="intro" class="intro-box">
+                <h2>Benvenuti alla Italian Brainrot Wiki <span class="live-badge">VIVO</span></h2>
+                <p>
+                    <strong>Italian Brainrot</strong> is an internet phenomenon born from the unholy marriage of
+                    AI-generated imagery,
+                    nonsensical Italian phonetics, and the collective loss of sanity of Gen Z. Characters typically
+                    combine
+                    <em>two or more completely incompatible things</em> — a bomber plane and a crocodile, a shark and
+                    Nike sneakers
+                    — and give them absurd Italian-sounding names.
+                </p>
+                <p>
+                    The trend exploded on TikTok and YouTube Shorts in early 2024, with millions of children and
+                    teenagers
+                    willingly subjecting themselves to AI narrators speaking gibberish Italian over looping animations.
+                    Scientists have yet to explain why. This wiki documents the lore, the characters, and the chaos.
+                </p>
+            </div>
+
+            <!-- CHARACTERS -->
+            <div id="characters">
+                <h2 class="section-title">🦅 <span>Characters</span> — I Personaggi</h2>
+            </div>
+
+            <div class="characters">
+
+                <!-- BOMBARDIRO CROCODILO -->
+                <div class="char-card" id="bombardiro">
+                    <div class="char-header">
+                        <div class="char-accent-bar" style="background:linear-gradient(to bottom,#009246,#ce2b37)">
+                        </div>
+                        <div class="char-header-inner">
+                            <div class="char-emoji">✈️🐊</div>
+                            <div class="char-title-wrap">
+                                <div class="char-name">Bombardiro Crocodilo</div>
+                                <div class="char-tagline">"Il Bombardiere del Pantano"</div>
+                            </div>
+                            <div class="char-tier tier-s">Tier S</div>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <div class="char-img-wrap">
+                            <img src="/home/zak@zszatopkovych.cz/.gemini/antigravity/brain/220d8aea-5dce-42a5-86d9-8503d24d6f63/bombardiro_crocodilo_1772624545780.png"
+                                alt="Bombardiro Crocodilo" />
+                        </div>
+                        <div class="char-info">
+                            <div class="char-stats">
+                                <div class="stat-row"><span class="stat-key">Species</span><span
+                                        class="stat-val">Airplane-Crocodile Hybrid</span></div>
+                                <div class="stat-row"><span class="stat-key">Homeland</span><span
+                                        class="stat-val">Italian Swamplands</span></div>
+                                <div class="stat-row"><span class="stat-key">Diet</span><span class="stat-val">Pasta
+                                        &amp; Missile Fuel</span></div>
+                                <div class="stat-row"><span class="stat-key">Speed</span><span class="stat-val">Mach 2.3
+                                        (over Bologna)</span></div>
+                                <div class="stat-row"><span class="stat-key">Teeth</span><span class="stat-val">82 (all
+                                        serrated)</span></div>
+                                <div class="stat-row"><span class="stat-key">Wingspan</span><span class="stat-val">28
+                                        meters</span></div>
+                            </div>
+                            <div class="char-desc">
+                                <strong>Bombardiro Crocodilo</strong> is arguably the most iconic character in the
+                                Italian Brainrot universe.
+                                A military World War II bomber aircraft fused with the body and head of a large
+                                saltwater crocodile,
+                                Bombardiro patrols the skies above northern Italy dropping "Pasta Power" ordinance on
+                                unsuspecting villages
+                                while screaming in heavily accented AI Italian.
+                                <br /><br />
+                                Legend has it he was created when an Italian scientist accidentally spilled espresso
+                                into a military aviation
+                                experiment. The resulting explosion produced Bombardiro, who immediately demanded a
+                                cappuccino and declared
+                                war on France for some reason.
+                            </div>
+                            <div class="char-powers">
+                                <span class="power-tag">🍝 Pasta Rain</span>
+                                <span class="power-tag">✈️ Aerial Superiority</span>
+                                <span class="power-tag">🐊 Death Roll</span>
+                                <span class="power-tag">🎺 Sonic Roar</span>
+                                <span class="power-tag">🇮🇹 Italian Pride</span>
+                            </div>
+                            <div class="sfx">♫ Bombardiro Crocodilo, vola nel cielo, mangia il nemico! ♫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRALALERO TRALALA -->
+                <div class="char-card" id="tralalero">
+                    <div class="char-header">
+                        <div class="char-accent-bar" style="background:linear-gradient(to bottom,#1a73e8,#ff9800)">
+                        </div>
+                        <div class="char-header-inner">
+                            <div class="char-emoji">🦈👟</div>
+                            <div class="char-title-wrap">
+                                <div class="char-name">Tralalero Tralala</div>
+                                <div class="char-tagline">"Lo Squalo con le Scarpe"</div>
+                            </div>
+                            <div class="char-tier tier-a">Tier A</div>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <div class="char-img-wrap">
+                            <img src="/home/zak@zszatopkovych.cz/.gemini/antigravity/brain/220d8aea-5dce-42a5-86d9-8503d24d6f63/tralalero_tralala_1772624679733.png"
+                                alt="Tralalero Tralala" />
+                        </div>
+                        <div class="char-info">
+                            <div class="char-stats">
+                                <div class="stat-row"><span class="stat-key">Species</span><span
+                                        class="stat-val">Footwear-Enhanced Shark</span></div>
+                                <div class="stat-row"><span class="stat-key">Brand</span><span class="stat-val">Nike™
+                                        (all six shoes)</span></div>
+                                <div class="stat-row"><span class="stat-key">Habitat</span><span
+                                        class="stat-val">Italian Piazzas &amp; Oceans</span></div>
+                                <div class="stat-row"><span class="stat-key">Shoe Size</span><span class="stat-val">EU
+                                        47 (each fin)</span></div>
+                                <div class="stat-row"><span class="stat-key">Hobbies</span><span
+                                        class="stat-val">Dancing, Eating Tourists</span></div>
+                                <div class="stat-row"><span class="stat-key">Threat Lvl</span><span
+                                        class="stat-val">Molto Pericoloso</span></div>
+                            </div>
+                            <div class="char-desc">
+                                <strong>Tralalero Tralala</strong> is a great white shark who has somehow acquired — and
+                                learned to wear —
+                                six pairs of Nike Air Max sneakers, one pair on each set of fins. He roams Italian
+                                coastal towns singing
+                                gibberish syllables, challenging locals to dance battles, and occasionally eating gelato
+                                (the cone only —
+                                the ice cream is too cold for his teeth).
+                                <br /><br />
+                                Tralalero is considered the "funky" entry of the Brainrot pantheon. He travels
+                                exclusively overland
+                                because the ocean would ruin his sneakers. Nike has declined to comment on his
+                                endorsement deal.
+                            </div>
+                            <div class="char-powers">
+                                <span class="power-tag">👟 Sneaker Slam</span>
+                                <span class="power-tag">🦈 480-Jaw Bite</span>
+                                <span class="power-tag">💃 Irresistible Dance</span>
+                                <span class="power-tag">🎵 Hypno-Singing</span>
+                            </div>
+                            <div class="sfx">♫ Tralalero Tralala, hai le scarpe ma non l'acqua! ♫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TUNG TUNG TUNG SAHUR -->
+                <div class="char-card" id="tung">
+                    <div class="char-header">
+                        <div class="char-accent-bar" style="background:linear-gradient(to bottom,#8b4513,#ffd700)">
+                        </div>
+                        <div class="char-header-inner">
+                            <div class="char-emoji">🪵🥁</div>
+                            <div class="char-title-wrap">
+                                <div class="char-name">Tung Tung Tung Sahur</div>
+                                <div class="char-tagline">"Il Bastone del Rumore Eterno"</div>
+                            </div>
+                            <div class="char-tier tier-a">Tier A</div>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <div class="char-img-wrap">
+                            <img src="/home/zak@zszatopkovych.cz/.gemini/antigravity/brain/220d8aea-5dce-42a5-86d9-8503d24d6f63/tung_tung_tung_sahur_1772624709570.png"
+                                alt="Tung Tung Tung Sahur" />
+                        </div>
+                        <div class="char-info">
+                            <div class="char-stats">
+                                <div class="stat-row"><span class="stat-key">Species</span><span
+                                        class="stat-val">Sentient Wooden Club</span></div>
+                                <div class="stat-row"><span class="stat-key">Height</span><span class="stat-val">1.9m
+                                        (standing upright)</span></div>
+                                <div class="stat-row"><span class="stat-key">Material</span><span
+                                        class="stat-val">Ancient Oak &amp; Chaos</span></div>
+                                <div class="stat-row"><span class="stat-key">Activity</span><span
+                                        class="stat-val">Nightly Village Waking</span></div>
+                                <div class="stat-row"><span class="stat-key">Decibels</span><span class="stat-val">140
+                                        dB (avg. bang)</span></div>
+                                <div class="stat-row"><span class="stat-key">Enemies</span><span
+                                        class="stat-val">Silence, Sleep</span></div>
+                            </div>
+                            <div class="char-desc">
+                                <strong>Tung Tung Tung Sahur</strong> is a large, sentient wooden baseball bat-like
+                                entity with a human
+                                face, tiny running legs, and an obsessive compulsion to bang everything it encounters at
+                                3 AM.
+                                Originating as a sound-based entity, Tung Tung wanders Italian villages during the
+                                pre-dawn hours
+                                striking lamp posts, bins, sleeping nonne, and parked Vespas while chanting its own name
+                                rhythmically.
+                                <br /><br />
+                                Sleep researchers call it "an auditory nightmare." Village residents call it "a
+                                Tuesday."
+                                Tung Tung has never been stopped. It simply gets tired sometimes, for about 4 minutes,
+                                then continues.
+                            </div>
+                            <div class="char-powers">
+                                <span class="power-tag">🥁 Eternal Percussion</span>
+                                <span class="power-tag">💥 Concussive Strike</span>
+                                <span class="power-tag">🌙 Night Terror</span>
+                                <span class="power-tag">🏃 Surprising Speed</span>
+                                <span class="power-tag">📣 Echo Scream</span>
+                            </div>
+                            <div class="sfx">♫ Tung! Tung! Tung! Sahur, batti tutto! Tung! ♫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAPPUCCINO ASSASSINO -->
+                <div class="char-card" id="cappuccino">
+                    <div class="char-header">
+                        <div class="char-accent-bar" style="background:linear-gradient(to bottom,#3d1a00,#c0392b)">
+                        </div>
+                        <div class="char-header-inner">
+                            <div class="char-emoji">☕🗡️</div>
+                            <div class="char-title-wrap">
+                                <div class="char-name">Cappuccino Assassino</div>
+                                <div class="char-tagline">"La Morte Caffeina"</div>
+                            </div>
+                            <div class="char-tier tier-b">Tier B</div>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <div class="char-img-wrap">
+                            <img src="/home/zak@zszatopkovych.cz/.gemini/antigravity/brain/220d8aea-5dce-42a5-86d9-8503d24d6f63/cappuccino_assassino_1772624744934.png"
+                                alt="Cappuccino Assassino" />
+                        </div>
+                        <div class="char-info">
+                            <div class="char-stats">
+                                <div class="stat-row"><span class="stat-key">Species</span><span class="stat-val">Living
+                                        Cappuccino Cup</span></div>
+                                <div class="stat-row"><span class="stat-key">Weapons</span><span class="stat-val">2x
+                                        Ceramic Daggers</span></div>
+                                <div class="stat-row"><span class="stat-key">Temperature</span><span
+                                        class="stat-val">86°C (always)</span></div>
+                                <div class="stat-row"><span class="stat-key">Milk Foam</span><span
+                                        class="stat-val">Skull-shaped</span></div>
+                                <div class="stat-row"><span class="stat-key">Targets</span><span class="stat-val">Bad
+                                        Coffee Drinkers</span></div>
+                                <div class="stat-row"><span class="stat-key">Hours</span><span class="stat-val">Never
+                                        after noon (rule)</span></div>
+                            </div>
+                            <div class="char-desc">
+                                <strong>Cappuccino Assassino</strong> is a sentient cappuccino cup wearing a tiny
+                                assassin's cloak, armed
+                                with ceramic espresso spoon daggers. He prowls Italian alleyways hunting down those who
+                                commit
+                                coffee crimes: ordering a cappuccino after noon, putting ice in espresso, or saying
+                                "expresso." The punishment for such offenses is left undocumented but believed to be
+                                severe.
+                                <br /><br />
+                                Despite being only 12cm tall, Assassino moves with terrifying speed and has never been
+                                photographed in motion. He smells of cinnamon. He is always warm. Baristas across Naples
+                                refuse to leave milk out after dark.
+                            </div>
+                            <div class="char-powers">
+                                <span class="power-tag">☕ Scalding Splash</span>
+                                <span class="power-tag">🗡️ Espresso Stab</span>
+                                <span class="power-tag">😴 Caffeine Jolt</span>
+                                <span class="power-tag">🌙 Shadow Stride</span>
+                            </div>
+                            <div class="sfx">♫ Cappuccino Assassino, la morte profuma di caffè! ♫</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /characters -->
+
+            <!-- GLOSSARY -->
+            <div class="glossary" id="glossary">
+                <h2 class="section-title">📖 <span>Glossary</span> — Il Lessico del Brainrot</h2>
+                <div class="glossary-grid">
+                    <div class="gloss-item">
+                        <div class="gloss-term">Brainrot</div>
+                        <div class="gloss-def">The state of mental degradation caused by consuming too much absurd
+                            internet content. Considered a badge of honour by fans.</div>
+                    </div>
+                    <div class="gloss-item">
+                        <div class="gloss-term">Italian Phonetics</div>
+                        <div class="gloss-def">The key ingredient. Any word sounds funnier ending in -ino, -ero, -illo,
+                            or -alo. Science has confirmed this.</div>
+                    </div>
+                    <div class="gloss-item">
+                        <div class="gloss-term">Hybrid Fusion</div>
+                        <div class="gloss-def">The process of taking two completely unrelated things (animal + vehicle,
+                            food + weapon) and merging them into one entity.</div>
+                    </div>
+                    <div class="gloss-item">
+                        <div class="gloss-term">Tier S</div>
+                        <div class="gloss-def">The highest ranking a Brainrot character can achieve. Reserved for those
+                            who have crossed all logical boundaries.</div>
+                    </div>
+                    <div class="gloss-item">
+                        <div class="gloss-term">Molto Assurdo</div>
+                        <div class="gloss-def">Italian for "Very Absurd." The highest compliment a Brainrot creation can
+                            receive in critical circles.</div>
+                    </div>
+                    <div class="gloss-item">
+                        <div class="gloss-term">The Lore</div>
+                        <div class="gloss-def">The canon universe in which all characters exist. Internally consistent
+                            (barely) and constantly expanding with each new AI video.</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+
+            <div class="widget">
+                <div class="widget-head">📋 Character Index</div>
+                <div class="widget-body">
+                    <ul class="index-list">
+                        <li><span class="num">01</span><a href="#bombardiro">Bombardiro Crocodilo</a></li>
+                        <li><span class="num">02</span><a href="#tralalero">Tralalero Tralala</a></li>
+                        <li><span class="num">03</span><a href="#tung">Tung Tung Tung Sahur</a></li>
+                        <li><span class="num">04</span><a href="#cappuccino">Cappuccino Assassino</a></li>
+                        <li><span class="num">??</span><span style="color:var(--muted);font-style:italic">More
+                                TBA...</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-head">🌿 Did You Know?</div>
+                <div class="widget-body">
+                    <div class="did-you-know">
+                        <strong>Fun Fact:</strong> The Italian Brainrot trend has no actual origin in Italy.
+                        Most content is created by teenagers in Eastern Europe and Southeast Asia
+                        who have never visited Italy and learned Italian phonetics entirely from AI text-to-speech.
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-head">📊 Wiki Stats</div>
+                <div class="widget-body">
+                    <ul class="index-list">
+                        <li><span class="num">🦅</span><span>4 documented characters</span></li>
+                        <li><span class="num">∞</span><span>Lore inconsistencies</span></li>
+                        <li><span class="num">0</span><span>Real Italians consulted</span></li>
+                        <li><span class="num">100%</span><span>Molto Assurdo rating</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-head">🍕 Featured Quote</div>
+                <div class="widget-body">
+                    <div class="quote-box">Bombardiro Crocodilo non ha paura di niente, tranne forse del veterinario.
+                    </div>
+                    <p style="margin-top:10px;font-size:0.75rem;color:var(--muted);text-align:center;">
+                        — Anonymous, probably 12 years old
+                    </p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-head">⚠️ Wiki Notice</div>
+                <div class="widget-body">
+                    <p>This wiki is a <strong>fan & parody resource</strong>. Italian Brainrot characters are absurdist
+                        internet meme creations. No actual Italian culture was harmed in the making of this chaos.</p>
+                    <p style="margin-top:8px;font-size:0.8rem;color:var(--muted);">Pronunciare lentamente per favore.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <footer>
+        <span>Italian Brainrot Wiki</span> — La Enciclopedia del Caos Italiano &nbsp;·&nbsp;
+        Non affiliato con l'Italia vera &nbsp;·&nbsp; 🍕 Pasta Power 🍕
+    </footer>
+
+</body>
+
+</html>
